@@ -255,11 +255,13 @@ def generate_category_chart():
 
     return chart
 
+
+
 # Create database tables
 def create_table():
     conn = get_db_connection()
 
-    # Expenses table
+    # Create Expenses table
     conn.execute("""
         CREATE TABLE IF NOT EXISTS expenses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -269,30 +271,7 @@ def create_table():
         )
     """)
 
-    # Check existing expense columns
-    expense_columns = [
-        row["name"] for row in
-        conn.execute("PRAGMA table_info(expenses)").fetchall()
-    ]
-
-    if "date" not in expense_columns:
-        conn.execute(
-            "ALTER TABLE expenses ADD COLUMN date TEXT"
-        )
-
-    # Check existing income columns
-    income_columns = [
-        row["name"] for row in
-        conn.execute("PRAGMA table_info(income)").fetchall()
-    ]
-
-    if "date" not in income_columns:
-        conn.execute(
-            "ALTER TABLE income ADD COLUMN date TEXT"
-        )
-
-
-    # Income table
+    # Create Income table
     conn.execute("""
         CREATE TABLE IF NOT EXISTS income (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -301,6 +280,24 @@ def create_table():
             category TEXT NOT NULL
         )
     """)
+
+    # Check expense columns
+    expense_columns = [
+        row["name"] for row in
+        conn.execute("PRAGMA table_info(expenses)").fetchall()
+    ]
+
+    if "date" not in expense_columns:
+        conn.execute("ALTER TABLE expenses ADD COLUMN date TEXT")
+
+    # Check income columns
+    income_columns = [
+        row["name"] for row in
+        conn.execute("PRAGMA table_info(income)").fetchall()
+    ]
+
+    if "date" not in income_columns:
+        conn.execute("ALTER TABLE income ADD COLUMN date TEXT")
 
     conn.commit()
     conn.close()
