@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Income</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Income</h1>
+
+    <form action="/update-income/{{ income.id }}" method="POST">
+
+        <label>Income Source:</label>
+
+        <input type="text"
+               name="name"
+               value="{{ income.name }}"
+               required>
+
+        <br><br>
+
+        <label>Income Date:</label>
+
+        <input type="date"
+               name="date"
+               value="{{ income.date }}"
+               required>
+
+        <br><br>
+
+        <label>Amount:</label>
+
+        <input type="number"
+               name="amount"
+               step="0.01"
+               min="0.01"
+               value="{{ income.amount }}"
+               required>
+
+        <br><br>
+
+        <label>Category:</label>
+
+        <select name="category" required>
+            <option value="Salary" {% if income.category == "Salary" %}selected{% endif %}>Salary</option>
+            <option value="Freelance" {% if income.category == "Freelance" %}selected{% endif %}>Freelance</option>
+            <option value="Business" {% if income.category == "Business" %}selected{% endif %}>Business</option>
+            <option value="Other" {% if income.category == "Other" %}selected{% endif %}>Other</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Update Income</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>
